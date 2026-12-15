@@ -22,7 +22,7 @@ public class DeliveryPage {
     private final SelenideElement successNotification =
             $("[data-test-id='success-notification'] .notification__content");
 
-    public void openPage() {
+    public DeliveryPage() {
         open("http://localhost:9999");
     }
 
@@ -34,7 +34,6 @@ public class DeliveryPage {
         agreement.click();
     }
 
-    // Поле даты предзаполнено: выделяем, удаляем, вводим заново
     public void setDate(String date) {
         dateInput.doubleClick().sendKeys(Keys.DELETE);
         dateInput.setValue(date);
@@ -50,11 +49,11 @@ public class DeliveryPage {
 
     public void verifyPlanned(String date) {
         notification.shouldBe(visible, Duration.ofSeconds(15))
-                .shouldHave(text("Встреча успешно запланирована на " + date));
+                .shouldHave(matchText("Встреча успешно запланирована на\\s+" + date));
     }
 
     public void verifyReplanned(String date) {
         successNotification.shouldBe(visible, Duration.ofSeconds(15))
-                .shouldHave(text(date));
+                .shouldHave(matchText("Встреча успешно запланирована на\\s+" + date));
     }
 }

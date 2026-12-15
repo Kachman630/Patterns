@@ -13,7 +13,6 @@ public class ReplanDeliveryTest {
     @BeforeEach
     void setUp() {
         deliveryPage = new DeliveryPage();
-        deliveryPage.openPage();
     }
 
     @Test
